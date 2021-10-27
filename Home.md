@@ -30,6 +30,19 @@ It is recommended to create a separate build directory for each of the packages.
 
 CMake version 3.17 or higher is required.
 
+CMake reads the environment variables CXX and CC and it is convenient to set those to the appropriate compiler (or compiler wrapper).
+
+Examples:
+
+Multi GPU MPICH:
+>export CXX=mpicxx
+
+>export CC=mpicc
+
+Single GPU/Notebook build:
+>export CXX=g++
+
+>export CC=gcc
 
 
 
@@ -68,19 +81,6 @@ Example:
 ### 2b) Building QMP
 
 For multi-GPU support an MPI implementation and according compiler wrappers are required.
-CMake reads the environment variables CXX and CC and it is convenient to set those to the appropriate compiler (or compiler wrapper).
-
-Examples:
-
-Multi GPU MPICH:
->export CXX=mpicxx
-
->export CC=mpicc
-
-Single GPU/Notebook build:
->export CXX=g++
-
->export CC=gcc
 
 The CMake option QMP_MPI (ON/OFF) must match the MPI requirements.
 
