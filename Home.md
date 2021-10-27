@@ -23,7 +23,7 @@ Example for software download:
 General remarks:
 
 It is recommended to build all packages (llvm, qmp, qdp-jit, chroma) using the same compiler and compiler version.
-A C++20 compliant compiler is required unless the propagator optimizations are turned off in qdp-jit. The propagator optimizations let sink smearing, sequential sources execute much more efficiently.
+A C++20 compliant compiler is required unless the propagator optimizations are turned off in qdp-jit. The propagator optimizations let sink smearing, sequential sources and contractions execute much more efficiently.
 Compiler versions known to work are GCC 10 and 11 or Clang 12 or 13. With propagator optimization turned off a C++14 compliant compiler like GCC 9 or 8 will work. There's no need for vendor-specific compilers like nvcc or hipcc at this point.
 
 It is recommended to create a separate build directory for each of the packages.
@@ -44,7 +44,9 @@ Single GPU/Notebook build:
 
 >export CC=gcc
 
+Prerequisites:
 
+* **libxml2** this library is required and pre-installed on most computing facilities. For a personal notebook installation the required package is usually named `libxml2-dev`. 
 
 ### 2a) Building LLVM (not required when targeting AMD GPUs)
 
@@ -118,12 +120,15 @@ CMake for QDP-JIT searches for the packages: QMP and llvm. The locations must be
 
 >-DQMP_DIR=$QMP_INSTALL_DIR/lib/cmake/QMP
 
-If the package compiler is not C++20 capable, the propagator optimizations can be turned off with: 
+For compilers not without C++20 capabilities, the propagator optimizations can be turned off with: 
 
 >-DQDP_PROP_OPT=OFF
 
+When building for AMD GPUs and the ROCM_PATH environment variable is set appropriately then CMake should be able to locate all ROCm related libraries including LLVM and LLD.
 
-Example:
+
+
+Example for NVIDIA:
 
 >cmake \
   -DQDP_ENABLE_BACKEND=CUDA \
@@ -136,6 +141,16 @@ Example:
 >make -j $(nproc)
 
 >make install
+
+
+Example for AMD:
+
+>cmake \
+  -DQDP_ENABLE_BACKEND=ROCM \
+  -DCMAKE_INSTALL_PREFIX=$QDPJIT_INSTALL_DIR \
+  -DQMP_DIR=$QMP_INSTALL_DIR/lib/cmake/QMP \
+  -DQDP_ENABLE_LLVM13=ON \
+  $PATH_TO_QDPJIT
 
 
 
