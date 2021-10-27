@@ -23,8 +23,8 @@ Example for software download:
 General remarks:
 
 It is recommended to build all packages (llvm, qmp, qdp-jit, chroma) using the same compiler and compiler version.
-A C++20 compliant compiler is required unless the propagator optimizations are turned off in qdp-jit. Those make sink smearing, sequential sources much more efficient.
-Compiler versions know to work are GCC 10 and 11 or Clang 12 or 13. There's no need for vendor-specific compilers like nvcc or hipcc.
+A C++20 compliant compiler is required unless the propagator optimizations are turned off in qdp-jit. The propagator optimizations let sink smearing, sequential sources execute much more efficiently.
+Compiler versions known to work are GCC 10 and 11 or Clang 12 or 13. There's no need for vendor-specific compilers like nvcc or hipcc.
 
 It is recommended to create a separate build directory for each of the packages.
 
@@ -117,6 +117,11 @@ CMake for QDP-JIT searches for the packages: QMP and llvm. The locations must be
 >-DLLVM_DIR=$LLVM_INSTALL_DIR/lib/cmake/llvm
 
 >-DQMP_DIR=$QMP_INSTALL_DIR/lib/cmake/QMP
+
+If the package compiler is not C++20 capable, the propagator optimizations can be turned off with: 
+
+>-DQDP_PROP_OPT=OFF
+
 
 Example:
 
