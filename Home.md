@@ -24,7 +24,7 @@ General remarks:
 
 It is recommended to build all packages (llvm, qmp, qdp-jit, chroma) using the same compiler and compiler version.
 A C++20 compliant compiler is required unless the propagator optimizations are turned off in qdp-jit. The propagator optimizations let sink smearing, sequential sources execute much more efficiently.
-Compiler versions known to work are GCC 10 and 11 or Clang 12 or 13. There's no need for vendor-specific compilers like nvcc or hipcc.
+Compiler versions known to work are GCC 10 and 11 or Clang 12 or 13. With propagator optimization turned off a C++14 compliant compiler like GCC 9 or 8 will work. There's no need for vendor-specific compilers like nvcc or hipcc at this point.
 
 It is recommended to create a separate build directory for each of the packages.
 
