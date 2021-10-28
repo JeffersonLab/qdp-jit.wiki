@@ -120,7 +120,7 @@ CMake for QDP-JIT searches for the packages: QMP and llvm. The locations must be
 
 >-DQMP_DIR=$QMP_INSTALL_DIR/lib/cmake/QMP
 
-For compilers not without C++20 capabilities, the propagator optimizations can be turned off with: 
+For compilers without C++20 capabilities, the propagator optimizations can be turned off with: 
 
 >-DQDP_PROP_OPT=OFF
 
