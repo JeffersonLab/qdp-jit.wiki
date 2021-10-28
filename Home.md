@@ -51,10 +51,10 @@ Prerequisites:
 ### 2a) Building LLVM (not required when targeting AMD GPUs)
 
 For NVIDIA a build of LLVM 12 or 13 is required. For AMD the LLVM 13 build included with ROCm can be used.
-NB: Building QDP-JIT with LLVM 13 will produce some warning about using some deprecated functions. Using LLVM 12 does not produce these warnings.
+NB: Building QDP-JIT with LLVM 13 will produce some warning about using some deprecated functions. Using LLVM 12 does not produce these warnings. There's no know benefit of using LLVM 13 compared to LLVM 12.
 
 
-The LLVM 12 or 13 sources can be found via their website (www.llvm.org)
+The LLVM 12 or 13 sources can be found via their website (www.llvm.org) and downloaded from github.
 
 Example:
 
@@ -104,7 +104,7 @@ QDP-JIT shares many build options with QDP++ like:
 * QDP_NS (default 4) "Number of spins (default 4)"
 * QDP_PRECISION (default "double") "Base precision" 
 
-It is recommended to set the base precision at most to the capabilities of the target GPU, or not to use "double" for a GPU that has limited double precision throughput. Most GPUs in notebooks have severely limited double precision performance. For typical notebook use the "single" base precision is recommended.
+It is recommended to set the base precision at most to the capabilities of the target GPU, or not to use "double" for a GPU that has limited double precision throughput. Most GPUs in notebooks have severely limited double precision performance. For typical notebook use the "single" base precision is recommended. Reductions **always** execute in double precision - even when the base precision is set to "single".
 
 The GPU backend is selected with
 
