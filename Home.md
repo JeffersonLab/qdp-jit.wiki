@@ -124,8 +124,7 @@ For compilers without C++20 capabilities, the propagator optimizations can be tu
 
 >-DQDP_PROP_OPT=OFF
 
-When building for AMD GPUs and the ROCM_PATH environment variable is set appropriately then CMake should be able to locate all ROCm related libraries including LLVM and LLD.
-
+When building for AMD GPUs and the ROCM_PATH environment variable is set appropriately then CMake should be able to locate all ROCm related libraries including LLVM and LLD. However, on some systems the libraries are not readily found and CMake needs some hints (see below).
 
 
 Example for NVIDIA:
@@ -145,10 +144,14 @@ Example for NVIDIA:
 
 Example for AMD:
 
+> LLVMDIR=${ROCM_PATH}/llvm
+
 >cmake \
   -DQDP_ENABLE_BACKEND=ROCM \
   -DCMAKE_INSTALL_PREFIX=$QDPJIT_INSTALL_DIR \
   -DQMP_DIR=$QMP_INSTALL_DIR/lib/cmake/QMP \
+  -DLLVM_DIR=${LLVMDIR}/lib/cmake/llvm \
+  -DLLD_DIR=${LLVMDIR}/lib/cmake/lld \
   -DQDP_ENABLE_LLVM13=ON \
   $PATH_TO_QDPJIT
 
